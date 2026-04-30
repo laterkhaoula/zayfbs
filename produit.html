@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZayFBS — Produits</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="background-color:#DCDFC9;">
+
+  <nav class="navbar">
+    <div class="logo">ZayFBS</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="produit.html" class="active">Produit</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="cart-icon" onclick="openCart()">
+      🛒 <span class="badge" id="cartCount">0</span>
+    </div>
+  </nav>
+
+  <section class="products-container">
+    <div class="products-header">
+      <h2>Nos Huiles d'Olive</h2>
+      <button class="btn-ajouter-nav" onclick="showAddProductForm()">+ Ajouter un Produit</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-logo">ZayFBS</div>
+      <div class="footer-contact">
+        <p>Email: contactmasite@gmail.com</p>
+        <p>Tel: +212 600000000</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Zay-FBS - Tous droits réservés</div>
+  </footer>
+
+  <!-- CART SIDEBAR -->
+  <div id="cartOverlay" class="cart-overlay" onclick="closeCart()"></div>
+  <div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-sidebar-header">
+      <h2>🛒 Mon Panier</h2>
+      <button class="cart-close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div id="cartItemsList" class="cart-items-list"></div>
+    <div class="cart-sidebar-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span id="cartTotal">0 MAD</span>
+      </div>
+      <button class="btn-confirm-order" onclick="confirmOrder()"> Confirmer la commande</button>
+      <button class="btn-cancel-order" onclick="cancelOrder()">✕ Annuler</button>
+    </div>
+  </div>
+
+  <!-- PRODUCT CRUD MODAL -->
+  <div id="productModal" class="prod-modal-overlay" style="display:none;">
+    <div class="prod-modal-box">
+      <h2 id="modalTitle">Ajouter un Produit</h2>
+      <input type="hidden" id="formProductId">
+      <div class="form-group">
+        <label>Nom du produit</label>
+        <input type="text" id="formName" placeholder="Ex: Huile d'olive Bio">
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="formDesc" rows="2" placeholder="Description courte..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Prix (MAD)</label>
+        <input type="number" id="formPrice" min="1" placeholder="120">
+      </div>
+      <div class="form-group">
+        <label>Nom du fichier image</label>
+        <input type="text" id="formImg" placeholder="zayt7.webp">
+      </div>
+      <div class="modal-btns">
+        <button class="btn-save" onclick="saveProduct()">💾 Enregistrer</button>
+        <button class="btn-modal-cancel" onclick="closeProductModal()">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer"></div>
+  <script src="script.js"></script>
+</body>
+</html>

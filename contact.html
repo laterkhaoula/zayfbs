@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZayFBS — Contact</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">ZayFBS</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="produit.html">Produit</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="cart-icon" onclick="openCart()">
+      🛒 <span class="badge" id="cartCount">0</span>
+    </div>
+  </nav>
+
+  <section class="contact-section">
+    <div class="contact-box">
+      <div class="contact-form">
+        <h2>Prenez Contact Avec Nous</h2>
+        <div class="input-wrap">
+          <label>Nom</label>
+          <input type="text" placeholder="Votre nom">
+        </div>
+        <div class="input-wrap">
+          <label>Email</label>
+          <input type="email" placeholder="votre@email.com">
+        </div>
+        <div class="input-wrap">
+          <label>Message</label>
+          <textarea rows="4" placeholder="Votre message..."></textarea>
+        </div>
+        <div class="contact-btns">
+          <button class="btn-envoyer" onclick="showToast('Message envoyé avec succès !','success')">Envoyer</button>
+          <button class="btn-reset" onclick="this.closest('.contact-form').querySelectorAll('input,textarea').forEach(el=>el.value=''); showToast('Formulaire réinitialisé','info')">Réinitialiser</button>
+        </div>
+      </div>
+      <div class="contact-img">
+        <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400" alt="Bouteille Huile">
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-logo">ZayFBS</div>
+      <div class="footer-contact">
+        <p>Email: contactmasite@gmail.com</p>
+        <p>Tel: +212 600000000</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Zay-FBS - Tous droits réservés</div>
+  </footer>
+
+  <!-- CART SIDEBAR -->
+  <div id="cartOverlay" class="cart-overlay" onclick="closeCart()"></div>
+  <div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-sidebar-header">
+      <h2>🛒 Mon Panier</h2>
+      <button class="cart-close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div id="cartItemsList" class="cart-items-list"></div>
+    <div class="cart-sidebar-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span id="cartTotal">0 MAD</span>
+      </div>
+      <button class="btn-confirm-order" onclick="confirmOrder()"> Confirmer la commande</button>
+      <button class="btn-cancel-order" onclick="cancelOrder()">✕ Annuler</button>
+    </div>
+  </div>
+
+  <div id="toastContainer"></div>
+  <script src="script.js"></script>
+</body>
+</html>

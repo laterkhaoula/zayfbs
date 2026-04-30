@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZayFBS — Accueil</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">ZayFBS</div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Accueil</a></li>
+      <li><a href="produit.html">Produit</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="cart-icon" onclick="openCart()">
+      🛒 <span class="badge" id="cartCount">0</span>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>ZayFBS: Huile naturelle Fquih Ben Saleh.</h1>
+      <p>Une huile d'olive extra vierge pure et naturelle, produite avec passion au cœur des fermes de Fquih Ben Saleh.</p>
+    </div>
+  </section>
+
+  <section class="fermes-section">
+    <h2 class="section-title">Nos Fermes Locales</h2>
+    <div class="fermes-grid">
+      <div class="ferme-card">
+        <img src="arber.webp" alt="Recolte">
+        <div class="ferme-label">Recolte manuelle</div>
+      </div>
+      <div class="ferme-card">
+        <img src="zit.webp" alt="Terrains">
+        <div class="ferme-label">Nos Terrois</div>
+      </div>
+      <div class="ferme-card">
+        <img src="zit1.webp" alt="Oliviers">
+        <div class="ferme-label">Nos Oliviers</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec1">
+    <h2 class="section-title">Processus</h2>
+    <div class="savoir-grid">
+      <div class="savoir-item">
+        <span class="savoir-icon"><img src="5.png" alt="photo" width="40" height="40"></span>
+        <p>Récolte</p>
+      </div>
+      <div class="savoir-item">
+        <span class="savoir-icon"><img src="51.png" alt="photo" width="40" height="40"></span>
+        <p>Sélection</p>
+      </div>
+      <div class="savoir-item">
+        <span class="savoir-icon"><img src="55.png" alt="photo" width="40" height="40"></span>
+        <p>Extraction</p>
+      </div>
+      <div class="savoir-item">
+        <span class="savoir-icon"><img src="555.png" alt="photo" width="40" height="40"></span>
+        <p>Mise en bouteille</p>
+      </div>
+      <div class="savoir-item">
+        <span class="savoir-icon"><img src="fast-delivery.png" alt="photo" width="40" height="40"></span>
+        <p>Livraison</p>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:50px;">Nos Certifications</h2>
+    <div class="certif-grid">
+      <div class="certif-item">
+        <span class="certif-icon"><img src="bio.png" alt="photo" width="40" height="40"></span>
+        <p>Bio</p>
+      </div>
+      <div class="certif-item">
+        <span class="certif-icon"><img src="natural.png" alt="photo" width="40" height="40"></span>
+        <p>Qualité</p>
+      </div>
+      <div class="certif-item">
+        <span class="certif-icon"><img src="olive.png" alt="photo" width="40" height="40"></span>
+        <p>100% Naturel</p>
+      </div>
+      <div class="certif-item">
+        <span class="certif-icon"><img src="oil.png" alt="photo" width="40" height="40"></span>
+        <p>Export</p>
+      </div>
+      <div class="certif-item">
+        <span class="certif-icon"><img src="high-quality.png" alt="photo" width="40" height="40"></span>
+        <p>Certifié</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-logo">ZayFBS</div>
+      <div class="footer-contact">
+        <p>Email: contactmasite@gmail.com</p>
+        <p>Tel: +212 600000000</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Zay-FBS - Tous droits réservés</div>
+  </footer>
+
+  <!-- CART SIDEBAR -->
+  <div id="cartOverlay" class="cart-overlay" onclick="closeCart()"></div>
+  <div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-sidebar-header">
+      <h2>🛒 Mon Panier</h2>
+      <button class="cart-close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div id="cartItemsList" class="cart-items-list"></div>
+    <div class="cart-sidebar-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span id="cartTotal">0 MAD</span>
+      </div>
+      <button class="btn-confirm-order" onclick="confirmOrder()"> Confirmer la commande</button>
+      <button class="btn-cancel-order" onclick="cancelOrder()">✕ Annuler</button>
+    </div>
+  </div>
+
+  <div id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
